@@ -23,7 +23,7 @@ VELOCITY_SCALE = 80
 # Load the background image, planet with correct size  
 BG = pygame.transform.scale(pygame.image.load("background.jpg"), (WIDTH, HEIGHT)) 
 PLANET = pygame.transform.scale(pygame.image.load("uranus.png"), (PLANET_SIZE * 2.4, PLANET_SIZE * 2.4))
-SPACESHIP = pygame.transform.scale(pygame.image.load("indian_rocket.png"), (OBJ_SIZE * 9, OBJ_SIZE * 9))
+SPACESHIP = pygame.transform.scale(pygame.image.load("indian_rocket.png"), (OBJ_SIZE * 9.2, OBJ_SIZE * 9.2))
 
 #Initialising the colours needed (in order of RGB values)
 WHITE = (255, 255, 255)
@@ -58,7 +58,8 @@ class Spaceship:
         self.trail = []  # Initialize the trail list to store previous positions of the spaceship                                                                                   
         self.trail_max_length = 20000
 
-    def move(self, planet=None):  #MOVE METHOD    
+    def move(self, planet=None):  #MOVE METHOD 
+
         distance = math.sqrt((self.x - planet.x) ** 2 + (self.y - planet.y) ** 2)  
         force = (G * self.mass * planet.mass) / distance **2
             
